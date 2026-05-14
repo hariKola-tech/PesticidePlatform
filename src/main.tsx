@@ -3,8 +3,11 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 
+// import SideNavigatioBar from './SideNavigatioBar.tsx'
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App/>
+    {/* <App/> */}
+    <App />
   </StrictMode>,
 )

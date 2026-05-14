@@ -5,12 +5,18 @@ import DropdownFilter from "../DropdownFilter";
 import  { type searchInput } from "../Types";
 
 const SearchForm = () => {
+
+    const pesticides = Store((state) => state.pesticides) // pulling pesticides from
+    // console.log(pesticides)
+    const pesticideDropdownFilterOptions = pesticides.map((item)=> item.product.name) // collecting all pesticide names
     
     const DropdownFilters: {label: string; key: keyof searchInput; options: string[]}[] = 
         [
-            {label: 'Crops', key:'crop', options: ['C1', 'C2', 'C3']},
+            // {label: 'Pesticides', key: 'product', options: pesticides.map((item)=> item.product.name)},
+            {label: 'Crops', key:'crop', options: pesticides.flatMap((item)=> item.product.crop)},
             {label: 'Pests ', key:'pest', options: ['P1', 'P2', 'P3']},
-            {label: 'Company', key:'company', options: ['Cm1', 'Cm2', 'Cm3']}
+            {label: 'Company', key:'company', options: pesticides.map((item)=> item.product.manufacturerName)}
+            
         ]
     const searchKeys = useRef<searchInput>({
         product: '',
@@ -19,8 +25,7 @@ const SearchForm = () => {
         company: ''
     });
 
-    const pesticides = Store((state) => state.pesticides) // pulling pesticides from
-    const pesticideDropdownFilterOptions = pesticides.map((item)=> item.product.name) // colloection all pesticide names
+    
 
     const handleFilterChnage = (key: keyof searchInput, value: string) =>{
         // console.log(searchKeys.current[key as keyof searchInput])
@@ -44,7 +49,12 @@ const SearchForm = () => {
                     border: 1, 
                     height:300, 
                     width:600,
-                    borderRadius:10}}> 
+                    borderRadius:10,
+                    display: "flex",
+                    flexWrap: "wrap",
+                    justifyContent: "center"}}> 
+
+                    
                     <DropdownFilter  // Seacrh box
                         label="Pesticides"
                         options={pesticideDropdownFilterOptions}
@@ -64,11 +74,47 @@ const SearchForm = () => {
                                 ></DropdownFilter>
                         ))}
                     </Box> 
+                    
+                    {/* {DropdownFilters.map(({ label, key, options }) => (
+                        <Box
+                            key={key}
+                            sx={{
+                                width: label === "Pesticides" ? "100%" : "auto",
+                                display: "flex",
+                                justifyContent:
+                                    label === "Pesticides" ? "center" : "flex-start",
+                                gap: label == "Pesticides" ? 0 : 5
+                            }}
+                        >
+                            <DropdownFilter
+                                label={label}
+                                options={options}
+                                filterkey={key}
+                                onValueChange={handleFilterChnage}
+                                css={
+                                    label === "Pesticides"
+                                        ? {
+                                            width: 400,
+                                            "& .MuiOutlinedInput-root": { height: 40 },
+                                            marginTop: 3,
+                                        }
+                                        : {
+                                            width: 150,
+                                            "& .MuiOutlinedInput-root": { height: 40 }
+                                        }
+                                }
+                            />
+                        </Box>
+                    ))} */}
+                    {/* Not goving gap in btw bottom filters */}
+
                     <Button 
                         variant="outlined" 
-                        sx={{marginTop:5}}
+                        sx={{marginTop:2, height:50}}
                         onClick={handleSubmit}>Submit</Button>    
                 </Box>
+                
+
             </Container>
         </>
     )

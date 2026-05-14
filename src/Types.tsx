@@ -33,6 +33,7 @@ export type FilterProps = {
 };
 
 export type productCardProps = {
+    productId: string;
     productImage: string; // React treats string as URL while feteching images
     productName: string;
     manufacturerName: string;

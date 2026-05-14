@@ -22,7 +22,8 @@ const ProductCard = ({productImage, productName, manufacturerName, cost}:product
             sx={{height:100, width:100, objectfit:"cover", }}
             ></Box>
 
-            <Box sx={{border: 1, display: "flex", flexDirection: "column", width:350, alignItems:"flex-start"}}>
+            <Box sx={{border: 0, display: "flex", flexDirection: "column", width:350, alignItems:"flex-start"}}>
+                {/* <label id="producId" style={{fontSize: 30}}>{productId || `N/A`}</label> */}
                 <label id="productName" style={{fontSize: 30}}>{productName || `N/A`}</label>
                 <label id="manufacturerName" style={{fontSize: 15}}>{manufacturerName || `N/A`}</label>
                 <label id="cost" style={{fontSize: 20}}>{`Rs. ${cost || `N/A`}/-`}</label>
