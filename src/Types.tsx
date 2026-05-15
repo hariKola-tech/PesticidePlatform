@@ -38,4 +38,5 @@ export type productCardProps = {
     productName: string;
     manufacturerName: string;
     cost: number;
+    onOpenProfileClick: (buttonId: string) => void;
 }

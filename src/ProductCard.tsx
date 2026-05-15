@@ -2,8 +2,10 @@ import { Box,  Button } from "@mui/material";
 import ForwardButtonImage from "./assets/ForwardButton.png"
 import type { productCardProps } from "./Types";
 
-const ProductCard = ({productImage, productName, manufacturerName, cost}:productCardProps) =>{
+const ProductCard = ({productId, productImage, productName, manufacturerName, cost, onOpenProfileClick}:productCardProps) =>{
 
+    console.log(typeof onOpenProfileClick);
+    console.log(onOpenProfileClick);
     return(
         <Box sx={{border: 0, 
                     width:500, 
@@ -29,7 +31,7 @@ const ProductCard = ({productImage, productName, manufacturerName, cost}:product
                 <label id="cost" style={{fontSize: 20}}>{`Rs. ${cost || `N/A`}/-`}</label>
 
             </Box>
-            <Button variant="outlined" sx={{height:70}}>
+            <Button variant="outlined" sx={{height:70}} onClick={() => onOpenProfileClick(productId)}>
                 <Box 
                     component="img" 
                     src={ForwardButtonImage}
