@@ -3,6 +3,7 @@ import Store from "../Store";
 import {Container, Box,  Button} from '@mui/material';
 import DropdownFilter from "../DropdownFilter";
 import  { type searchInput } from "../Types";
+import { MarginRounded } from "@mui/icons-material";
 
 const SearchForm = () => {
 
@@ -12,10 +13,10 @@ const SearchForm = () => {
     
     const DropdownFilters: {label: string; key: keyof searchInput; options: string[]}[] = 
         [
-            // {label: 'Pesticides', key: 'product', options: pesticides.map((item)=> item.product.name)},
-            {label: 'Crops', key:'crop', options: pesticides.flatMap((item)=> item.product.crop)},
+            {label: 'Pesticides', key: 'product', options: pesticides.map((item)=> item.product.name)},
+            {label: 'Crops', key:'crop', options:[...new Set(pesticides.flatMap((item)=> item.crops))]},
             {label: 'Pests ', key:'pest', options: ['P1', 'P2', 'P3']},
-            {label: 'Company', key:'company', options: pesticides.map((item)=> item.product.manufacturerName)}
+            {label: 'Company', key:'company', options: [...new Set(pesticides.map((item)=> item.product.manufacturerName))]}
             
         ]
     const searchKeys = useRef<searchInput>({
@@ -52,10 +53,11 @@ const SearchForm = () => {
                     borderRadius:10,
                     display: "flex",
                     flexWrap: "wrap",
+                    gap:5,                  //Appliying gap here, so that all element in the box will effect
                     justifyContent: "center"}}> 
 
                     
-                    <DropdownFilter  // Seacrh box
+                    {/* <DropdownFilter  // Seacrh box
                         label="Pesticides"
                         options={pesticideDropdownFilterOptions}
                         filterkey= "product" // name of the key to update in the keys object
@@ -73,9 +75,9 @@ const SearchForm = () => {
                                 css={{width:150, "& .MuiOutlinedInput-root": {height:40}}}
                                 ></DropdownFilter>
                         ))}
-                    </Box> 
+                    </Box>  */}
                     
-                    {/* {DropdownFilters.map(({ label, key, options }) => (
+                    {DropdownFilters.map(({ label, key, options }) => (
                         <Box
                             key={key}
                             sx={{
@@ -83,7 +85,7 @@ const SearchForm = () => {
                                 display: "flex",
                                 justifyContent:
                                     label === "Pesticides" ? "center" : "flex-start",
-                                gap: label == "Pesticides" ? 0 : 5
+                                // gap: label == "Pesticides" ? 0 : 5
                             }}
                         >
                             <DropdownFilter
@@ -105,7 +107,7 @@ const SearchForm = () => {
                                 }
                             />
                         </Box>
-                    ))} */}
+                    ))}
                     {/* Not goving gap in btw bottom filters */}
 
                     <Button 

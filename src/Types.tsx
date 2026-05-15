@@ -1,12 +1,32 @@
+// export type pesticide = {
+//     productId: string,
+//     product: {
+//         name: string,
+//         manufacturerName: string,
+//         cost: number,
+//         crop: string[]
+//     },
+//     productImage: string 
+// }
+
 export type pesticide = {
-    productId: string,
-    product: {
-        name: string,
-        manufacturerName: string,
-        cost: number,
-        crop: string[]
-    },
-    productImage: string 
+        productId: string, 
+        product: {name: string, manufacturerName: string, componsition:string},
+        productImage: string,
+        crops: string[],
+        costs: {costPerLiter: number,costPerAcre: number,costPerSeason: number},
+        availability: {packSizes: number[],availiableInStores: string[]},
+        effects: {resistanceLevel: string,Effectiveness: number, benificialInsectMortality: number,infestationControl: string,speedOfEffect: number, speedOfEffectMertic: string},
+        protect: {reappearanceInDays: number,rotationDaysGap: number,waitingPeriodDays: number,protectionDays: number,repeatSprayintervalDays:number},
+        rain: {rainFsatnessHours: number,reSprayAfterRain: number,},
+        Stage: {growthStageUse: string, applicationWindowDAS:number},
+        mixApply: {mixingDose: number ,mixingDoseUnits: string, solvent: string, apply: string},
+        pestKillType: {actionsByPest: string[],pestType: string[] },
+        cropSaftey:{phytotoxicity: number,residueLeftLevel: number},
+        benifit:{yieldProtection: number},
+        extras: {concentration: number,shelfLife: number,shelfLifeMetic: string,storageTemparature: number,heatTolarance: number,smellIntensity: string,
+                humidityPerformance: number,spayerIssues:string,climateSutability: string},
+        warnings:{tankMixCompatibility: string,floweringSaftey: string,farmerToxicity: string}
 }
 
 export type store = {

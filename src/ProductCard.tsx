@@ -4,10 +4,9 @@ import type { productCardProps } from "./Types";
 
 const ProductCard = ({productId, productImage, productName, manufacturerName, cost, onOpenProfileClick}:productCardProps) =>{
 
-    console.log(typeof onOpenProfileClick);
-    console.log(onOpenProfileClick);
     return(
         <Box sx={{border: 0, 
+                    borderRadius:2,
                     width:500, 
                     height:120, 
                     alignSelf:"center", 
@@ -28,7 +27,7 @@ const ProductCard = ({productId, productImage, productName, manufacturerName, co
                 {/* <label id="producId" style={{fontSize: 30}}>{productId || `N/A`}</label> */}
                 <label id="productName" style={{fontSize: 30}}>{productName || `N/A`}</label>
                 <label id="manufacturerName" style={{fontSize: 15}}>{manufacturerName || `N/A`}</label>
-                <label id="cost" style={{fontSize: 20}}>{`Rs. ${cost || `N/A`}/-`}</label>
+                <label id="cost" style={{fontSize: 20}}><small>Rs. </small>{cost || `N/A`}/-</label>
 
             </Box>
             <Button variant="outlined" sx={{height:70}} onClick={() => onOpenProfileClick(productId)}>

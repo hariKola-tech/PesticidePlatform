@@ -15,7 +15,7 @@ const AddProduct = () => {
         product:{
                 name: '',
                 manufacturerName: ''  ,
-                cost: 0 ,
+                cost: 0,
                 crop: []                 
             },
         productImage: ''          
@@ -29,7 +29,7 @@ const AddProduct = () => {
         {fieldName: "Product Id", onchange: (value: string) => newProduct.current.productId = value},
         {fieldName: "Product Name", onchange: (value: string) => newProduct.current.product.name = value},
         {fieldName: "Company Name", onchange: (value: string) => newProduct.current.product.manufacturerName = value},
-        {fieldName: "Cost/Price(INR)", onchange: (value: string) => newProduct.current.product.cost = Number(value)},
+        {fieldName: "Cost/Price(INR)", onchange: (value: string) => newProduct.current.costs.costPerLiter = Number(value)},
         {fieldName: "Upload Image", onchange: (value: string) => newProduct.current.productImage = value}
     ]
     const addProductHandler = () => {
@@ -62,7 +62,7 @@ const AddProduct = () => {
                         </TextField>
                     ))}
                     
-                    <MultipleInputFeild onValueChange={(values) => newProduct.current.product.crop = values}/>
+                    <MultipleInputFeild onValueChange={(values) => newProduct.current.crops = values}/>
 
                     <Button variant="outlined" sx={{ alignSelf: "end", marginRight:3}}
                             type="submit"

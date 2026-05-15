@@ -1,25 +1,19 @@
 import Store from "../Store";
 import ProductCard from "../ProductCard";
-import ProductProfile from "./ProductProfile";
+import { useNavigate } from "react-router-dom";
 
-import {
-    BrowserRouter,
-    Routes,
-    Route,
-} from "react-router-dom";
 
-const profileRoutes = [
-    {path: "/ProductProfile", title: "Profile", element: <ProductProfile/>}
-    ]
 
 const ProductCanvas = () => {
 
     const pesticides = Store((state)=> state.pesticides)
     // console.log(pesticides)
 
+    const navigateTo = useNavigate();
 
     const openProfile = (productId: string) =>{
         console.log(productId)
+        navigateTo("/ProductProfile", {state: {productId: productId}})
         
     }
     
@@ -31,7 +25,7 @@ const ProductCanvas = () => {
                     productImage={item.productImage}
                     productName={item.product.name}
                     manufacturerName={item.product.manufacturerName}
-                    cost={item.product.cost} 
+                    cost={item.costs.costPerLiter} 
                     productId={item.productId}
                     onOpenProfileClick={openProfile}
                     ></ProductCard>

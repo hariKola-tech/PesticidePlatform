@@ -3,6 +3,7 @@ import SearchForm from "./Pages/SearchForm";
 import ProductCanvas from "./Pages/productCanvas";
 import SideNavigationBar from "./SideNavigationBar";
 import AddProduct from "./AddProduct";
+import ProductProfile from "./Pages/ProductProfile";
 
 
 import {
@@ -15,7 +16,8 @@ const routes = [
     {path: "/",title: "Home",element: <HomePage />},
     {path: "/Search",title: "Search Products",element: <SearchForm />},
     {path: "/ProductCanvas",title: "All Products",element: <ProductCanvas />},
-    {path: "/AddProduct", title: "Add Product", element: <AddProduct/>}
+    {path: "/AddProduct", title: "Add Product", element: <AddProduct/>},
+    {path: "/ProductProfile", title: "Profile", element: <ProductProfile/>}
     ];
 
 const App = () => {
