@@ -1,8 +1,8 @@
 import { useRef } from "react";
-import Store from "../Store";
+import Store from "./Store";
 import {Container, Box,  Button} from '@mui/material';
-import DropdownFilter from "../DropdownFilter";
-import  { type searchInput } from "../Types";
+import DropdownFilter from "./DropdownFilter";
+import  { type searchInput } from "./Types";
 import { MarginRounded } from "@mui/icons-material";
 
 const SearchForm = () => {
@@ -47,14 +47,16 @@ const SearchForm = () => {
                 marginTop:1,
                 }}>
                 <Box sx={{
-                    border: 1, 
+                    border: 0, 
                     height:300, 
                     width:600,
                     borderRadius:10,
+                    boxShadow:10,
                     display: "flex",
                     flexWrap: "wrap",
                     gap:5,                  //Appliying gap here, so that all element in the box will effect
                     justifyContent: "center"}}> 
+
 
                     
                     {/* <DropdownFilter  // Seacrh box

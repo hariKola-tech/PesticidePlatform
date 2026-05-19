@@ -1,6 +1,6 @@
 
 import { useRef } from "react";
-import type { pesticide } from "./Types";
+import type { Kpesticide } from "./Types";
 import { Box, TextField, Button } from "@mui/material";
 import MultipleInputFeild from "./MultipleInputField";
 import Store from "./Store";
@@ -10,7 +10,7 @@ const AddProduct = () => {
 
     
     const addproduct = Store((state) => state.addProduct)
-    const newProduct = useRef<pesticide>({
+    const newProduct = useRef<Kpesticide>({
         productId: '',
         product:{
                 name: '',
@@ -29,12 +29,12 @@ const AddProduct = () => {
         {fieldName: "Product Id", onchange: (value: string) => newProduct.current.productId = value},
         {fieldName: "Product Name", onchange: (value: string) => newProduct.current.product.name = value},
         {fieldName: "Company Name", onchange: (value: string) => newProduct.current.product.manufacturerName = value},
-        {fieldName: "Cost/Price(INR)", onchange: (value: string) => newProduct.current.costs.costPerLiter = Number(value)},
+        {fieldName: "Cost/Price(INR)", onchange: (value: string) => newProduct.current.product.cost=  Number(value)},
         {fieldName: "Upload Image", onchange: (value: string) => newProduct.current.productImage = value}
     ]
     const addProductHandler = () => {
         console.log(newProduct);
-        addproduct(newProduct.current)
+        // addproduct(newProduct.current)
     }
 
     return(
@@ -62,7 +62,7 @@ const AddProduct = () => {
                         </TextField>
                     ))}
                     
-                    <MultipleInputFeild onValueChange={(values) => newProduct.current.crops = values}/>
+                    <MultipleInputFeild onValueChange={(values) => newProduct.current.product.crop = values}/>
 
                     <Button variant="outlined" sx={{ alignSelf: "end", marginRight:3}}
                             type="submit"

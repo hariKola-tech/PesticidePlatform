@@ -1,9 +1,10 @@
 import HomePage from "./Pages/HomePage";
-import SearchForm from "./Pages/SearchForm";
-import ProductCanvas from "./Pages/productCanvas";
+// import SearchForm from "./Pages/SearchForm";
+import ProductCanvas from "./Pages/ProductCanvas";
 import SideNavigationBar from "./SideNavigationBar";
-import AddProduct from "./AddProduct";
 import ProductProfile from "./Pages/ProductProfile";
+import AddNewProduct from "./Pages/AddnewProduct.tsx";
+import SearchBar from "./Pages/SearchBar.tsx"
 
 
 import {
@@ -14,9 +15,9 @@ import {
 
 const routes = [
     {path: "/",title: "Home",element: <HomePage />},
-    {path: "/Search",title: "Search Products",element: <SearchForm />},
+    // {path: "/Search",title: "Search Products",element: <SearchBar />},
     {path: "/ProductCanvas",title: "All Products",element: <ProductCanvas />},
-    {path: "/AddProduct", title: "Add Product", element: <AddProduct/>},
+    {path: "/AddProduct", title: "Add Product", element: <AddNewProduct/>},
     {path: "/ProductProfile", title: "Profile", element: <ProductProfile/>}
     ];
 

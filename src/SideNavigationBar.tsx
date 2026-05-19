@@ -7,7 +7,7 @@ import {
     type CSSObject,
 } from "@mui/material/styles";
 
-import {Box, Button} from "@mui/material";
+import {Box} from "@mui/material";
 import MuiDrawer from "@mui/material/Drawer";
 
 import MuiAppBar, {
@@ -34,7 +34,7 @@ import HomeIcon from "@mui/icons-material/Home";
 import SearchIcon from "@mui/icons-material/Search";
 import InventoryIcon from "@mui/icons-material/Inventory";
 import AddCircleIcon from '@mui/icons-material/AddCircle';
-import RefreshIcon from '@mui/icons-material/Refresh';
+// import RefreshIcon from '@mui/icons-material/Refresh';
 
 import { Link, useLocation } from "react-router-dom"; // To get location: page we currently in
 
@@ -149,7 +149,7 @@ const SideNavigationBar = ({ children, routes }: Props) => {
     };
     const sideMenuItems = [
                         {text: "Home",path: "/",icon: <HomeIcon />,},
-                        {text: "Search Products",path: "/Search",icon: <SearchIcon />,},
+                        // {text: "Search Products",path: "/Search",icon: <SearchIcon />,},
                         {text: "All Products",path: "/ProductCanvas",icon: <InventoryIcon />,},
                         {text: "Add Product",path: "/AddProduct",icon: <AddCircleIcon />,},];
 
@@ -180,9 +180,9 @@ const SideNavigationBar = ({ children, routes }: Props) => {
                         sx={{display: "flex", gap:3}}
                     >
                       {pageTitle}
-                      <IconButton>
+                      {/* <IconButton>
                             <RefreshIcon />
-                        </IconButton>
+                        </IconButton> */}
                     </Typography>
                 </Toolbar>
             </AppBar>
